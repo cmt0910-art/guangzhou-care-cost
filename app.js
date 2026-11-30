@@ -51,13 +51,13 @@ $('#consult-form').addEventListener('submit',e=>{
   const data=new FormData(e.currentTarget);
   const values=Object.fromEntries([...data.entries()].map(([key,value])=>[key,String(value).trim()]));
   const draft=[
-    'Care in Guangzhou — 1:1 cost plan inquiry',
+    'Care in Guangzhou — 1:1 cost plan DM',
     'Name: '+values.name,
     'Care need: '+values.care
   ].join('\n');
   $('#draft-text').textContent=draft;
   $('#inquiry-draft').hidden=false;
-  $('#draft-status').textContent='Draft prepared on this device. It has not been sent.';
+  $('#draft-status').textContent='DM message prepared on this device. It has not been sent.';
   $('#inquiry-draft').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 $('#copy-draft').addEventListener('click',async()=>{
