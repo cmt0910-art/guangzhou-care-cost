@@ -36,7 +36,8 @@ const sourceName=url=>url?.includes('gzlwkq.com')?'Guangzhou Liwan District Stom
 
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function matchNeed(value){const q=value.trim().toLowerCase();return q?needs.find(n=>n.aliases.some(a=>q.includes(a)))||null:null}
-function run(value){$('#query').value=value;const n=matchNeed(value),box=$('#estimate');box.hidden=false;$('#suggestion').hidden=true;box.innerHTML=n?`<div class="estimate-card"><div class="estimate-head"><div><p class="section-kicker">YOUR COST GUIDE</p><h2>${escapeHtml(n.label)}</h2><p>${escapeHtml(n.description)}</p></div><span class="estimate-badge ${n.price?'verified':'pending'}">${n.price?(n.basis?.includes('Modelled')?'◌ Modelled estimate':n.basis?.includes('Market')?'◌ Market estimate':'✓ Published price basis'):'▤ Itemized guide'}</span></div><div class="result-grid"><div class="result-main"><div class="total-panel"><span>${n.price?(n.basis?.includes('Modelled')?'Planning estimate':n.basis?.includes('Market')?'Indicative market range':'Published reference'):'Full price needs confirmation'}</span><strong>${escapeHtml(n.price||'No reliable total yet')}</strong><small>${escapeHtml(n.basis||'Known bill components are below')}</small></div><h3>What is in the bill</h3><div class="line-items">${n.rows.map(r=>`<div class="line-item"><div><strong>${escapeHtml(r[0])}</strong><span>${escapeHtml(r[1])}</span></div><b>${escapeHtml(r[2]||'Confirm')}</b></div>`).join('')}</div></div><aside class="result-aside"><h3>May cost extra</h3><ul>${n.extras.filter(x=>!travelWords.test(x)).map(x=>feeRow(x,...(fees[x]||["Requires an individual quote",null]))).join('')}</ul><h3 class="support-heading">Travel & support</h3><ul>${supportFees.map(x=>feeRow(...x)).join('')}</ul><p>Medical extras and travel are separate from the headline treatment estimate. Multiply nightly and daily rates by your actual stay.</p></aside></div><div class="estimate-foot"><p>${escapeHtml(n.note)}</p><div class="estimate-actions">${n.source?`<span class="source-label">Price basis: ${escapeHtml(sourceName(n.source))}${n.extraSource?" and a second market example":""}</span>`:''}<button id="copy-enquiry">▤ Copy enquiry</button></div></div></div>`:`<div class="estimate-card no-match"><p class="section-kicker">LET'S BE PRECISE</p><h2>We don't have a reliable estimate for that yet.</h2><p>Try a specific treatment from the suggestions above. We show a number only when a published basis supports it.</p></div>`;
+function run(value){$('#query').value=value;const n=matchNeed(value),box=$('#estimate');box.hidden=false;$('#suggestion').hidden=true;box.innerHTML=n?`<div class="estimate-card"><div class="estimate-head"><div><p class="section-kicker">YOUR COST GUIDE</p><h2>${escapeHtml(n.label)}</h2><p>${escapeHtml(n.description)}</p></div><span class="estimate-badge ${n.price?'verified':'pending'}">${n.price?(n.basis?.includes('Modelled')?'◌ Modelled estimate':n.basis?.includes('Market')?'◌ Market estimate':'✓ Published price basis'):'▤ Itemized guide'}</span></div><div class="result-grid"><div class="result-main"><div class="total-panel"><span>${n.price?(n.basis?.includes('Modelled')?'Planning estimate':n.basis?.includes('Market')?'Indicative market range':'Published reference'):'Full price needs confirmation'}</span><strong>${escapeHtml(n.price||'No reliable total yet')}</strong><small>${escapeHtml(n.basis||'Known bill components are below')}</small></div><h3>What is in the bill</h3><div class="line-items">${n.rows.map(r=>`<div class="line-item"><div><strong>${escapeHtml(r[0])}</strong><span>${escapeHtml(r[1])}</span></div><b>${escapeHtml(r[2]||'Confirm')}</b></div>`).join('')}</div></div><aside class="result-aside"><h3>May cost extra</h3><ul>${n.extras.filter(x=>!travelWords.test(x)).map(x=>feeRow(x,...(fees[x]||["Requires an individual quote",null]))).join('')}</ul><h3 class="support-heading">Travel & support</h3><ul>${supportFees.map(x=>feeRow(...x)).join('')}</ul><p>Medical extras and travel are separate from the headline treatment estimate. Multiply nightly and daily rates by your actual stay.</p></aside></div><div class="estimate-foot"><p>${escapeHtml(n.note)}</p><div class="estimate-actions">${n.source?`<span class="source-label">Price basis: ${escapeHtml(sourceName(n.source))}${n.extraSource?" and a second market example":""}</span>`:''}<a class="estimate-consult" href="#consultation">Get a case-specific plan · $299</a><button id="copy-enquiry">▤ Copy enquiry</button></div></div></div>`:`<div class="estimate-card no-match"><p class="section-kicker">LET'S BE PRECISE</p><h2>We don't have a reliable estimate for that yet.</h2><p>Try a specific treatment from the suggestions above. We show a number only when a published basis supports it.</p><a class="estimate-consult" href="#consultation">Explore a case-specific plan · $299</a></div>`;
+$('#consult-care').value=n?n.label:value.trim();
 if(n)$('#copy-enquiry').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`I am considering ${n.label} in Guangzhou. Please confirm the hospital, full itemized price, possible extras, appointment availability, number of visits and English support.`);$('#copy-enquiry').textContent='✓ Copied'}catch{$('#copy-enquiry').textContent='Copy unavailable'}});
 setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),40)}
 $('#search-form').addEventListener('submit',e=>{e.preventDefault();run($('#query').value)});
@@ -44,3 +45,30 @@ $('#query').addEventListener('input',e=>{const m=matchNeed(e.target.value);$('#s
 $('#popular').innerHTML=['Dental','Checkups'].map(g=>`<div class="popular-row"><span>${g}</span><div>${needs.filter(n=>n.group===g).map(n=>`<button type="button" data-need="${n.id}">${escapeHtml(n.label)}</button>`).join('')}</div></div>`).join('');
 $('#popular').addEventListener('click',e=>{const id=e.target.closest('[data-need]')?.dataset.need;if(id)run(needs.find(n=>n.id===id).label)});
 $('#hospital-grid').innerHTML=hospitals.map(h=>`<div class="hospital-card"><span class="hospital-icon ${h.tone}">${h.initials}</span><span class="hospital-type">${h.type}</span><h3>${escapeHtml(h.name)}</h3><p>${escapeHtml(h.detail)}</p><span class="hospital-link">Specialty overview</span></div>`).join('');
+
+$('#consult-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget);
+  const values=Object.fromEntries([...data.entries()].map(([key,value])=>[key,String(value).trim()]));
+  const draft=[
+    'Care in Guangzhou — 1:1 cost plan inquiry',
+    'Name: '+values.name,
+    'Email: '+values.email,
+    'Country of residence: '+(values.country||'Not specified'),
+    'Possible travel date: '+(values.travel||'Flexible / not specified'),
+    'Care need: '+values.care,
+    'Questions: '+(values.questions||'Please suggest the main cost and booking questions')
+  ].join('\n');
+  $('#draft-text').textContent=draft;
+  $('#inquiry-draft').hidden=false;
+  $('#draft-status').textContent='Draft prepared on this device. It has not been sent.';
+  $('#inquiry-draft').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy-draft').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText($('#draft-text').textContent);
+    $('#copy-draft').textContent='Copied';
+  }catch{
+    $('#copy-draft').textContent='Select the text above to copy';
+  }
+});
