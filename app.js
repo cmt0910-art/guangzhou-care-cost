@@ -53,11 +53,7 @@ $('#consult-form').addEventListener('submit',e=>{
   const draft=[
     'Care in Guangzhou — 1:1 cost plan inquiry',
     'Name: '+values.name,
-    'Email: '+values.email,
-    'Country of residence: '+(values.country||'Not specified'),
-    'Possible travel date: '+(values.travel||'Flexible / not specified'),
-    'Care need: '+values.care,
-    'Questions: '+(values.questions||'Please suggest the main cost and booking questions')
+    'Care need: '+values.care
   ].join('\n');
   $('#draft-text').textContent=draft;
   $('#inquiry-draft').hidden=false;

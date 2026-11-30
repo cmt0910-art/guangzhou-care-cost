@@ -41,14 +41,8 @@
             <h3>Describe the care you need</h3>
             <p class="intake-intro">This prepares an inquiry draft on your device. Requests are not being received yet.</p>
             <form id="consult-form">
-              <div class="field-grid">
-                <label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label>
-                <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-                <label>Country of residence<input name="country" autocomplete="country-name" placeholder="e.g. United States"></label>
-                <label>When you may travel<input name="travel" placeholder="e.g. March 2027 / flexible"></label>
-              </div>
-              <label>Care you are considering<input id="consult-care" name="care" required placeholder="e.g. One dental implant with possible bone graft"></label>
-              <label>What do you need clarified?<textarea name="questions" rows="4" placeholder="e.g. Full cost including imaging and crown, number of visits, and how to book with a passport"></textarea></label>
+              <label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label>
+              <label>What care do you need?<textarea id="consult-care" name="care" rows="5" required placeholder="e.g. One dental implant with possible bone graft. I want to know the full cost and number of visits."></textarea></label>
               <p class="privacy-note">Please do not enter medical records, passport numbers or payment details here. A secure channel would be arranged for records if needed.</p>
               <button class="primary-button" type="submit">Prepare inquiry draft</button>
               <p id="draft-status" class="form-status" role="status"></p>
